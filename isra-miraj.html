@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kas Isra Mi'raj - DKM MASJID HIDAYATU SHIBYAN</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f0f7f0;color:#222;padding-bottom:80px}
+.header{background:linear-gradient(135deg,#0B6B3A,#0A4A2A);color:#fff;padding:22px 18px 24px;text-align:center;border-radius:0 0 24px 24px}
+.header h1{font-size:22px;line-height:1.2;margin:6px 0}
+.header p{font-size:13px;opacity:.9}
+.badge{display:inline-block;background:#FFD700;color:#000;padding:5px 12px;border-radius:20px;font-weight:700;font-size:12px;margin-top:10px}
+.card{background:#fff;margin:14px;border-radius:16px;padding:16px;box-shadow:0 3px 12px rgba(0,0,0,.07)}
+.card h3{color:#0B6B3A;margin-bottom:10px;font-size:16px}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:14px}
+button{width:100%;background:#0B6B3A;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer}
+button.red{background:#C62828}
+button.gold{background:#FFC107;color:#000}
+button.hapus{width:auto;background:#C62828;padding:5px 10px;font-size:12px;border-radius:8px;margin-left:6px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rt-box{background:#E8F5E9;border:2px solid #0B6B3A;border-radius:14px;padding:12px;text-align:center}
+.rt-box h4{font-size:16px;color:#0B6B3A}
+.rt-box b{font-size:18px;display:block;margin:4px 0}
+.rt-box span{font-size:11px;color:#555}
+.total-box{background:#0B6B3A;color:#fff;padding:14px;border-radius:12px;text-align:center;margin-top:12px}
+.total-box b{font-size:20px}
+.total-red{background:#C62828;color:#fff;padding:14px;border-radius:12px;text-align:center;margin-top:12px}
+.total-red b{font-size:20px}
+.total-green{background:#FFD700;color:#000;padding:14px;border-radius:12px;text-align:center;margin-top:10px}
+.list{list-style:none}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed #ddd;font-size:13px}
+.list li:last-child{border:0}
+.list small{color:#777;display:block;font-size:11px}
+.tab{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:8px 0}
+.tab button{background:none;color:#666;font-size:12px;padding:5px}
+.tab button.active{color:#0B6B3A}
+.page{display:none}
+.page.active{display:block}
+label{font-size:12px;color:#555;display:block;margin-bottom:4px;font-weight:600}
+</style>
+</head>
+<body>
+
+<div id="home" class="page active">
+  <div class="header">
+    <h2>DKM MASJID JAMI</h2>
+    <h1>HIDAYATU SHIBYAN</h1>
+    <p>Kp. Tegal Limus - Desa Sukarama, Cianjur</p>
+    <div class="badge">✨ ISRA MI'RAJ NABI MUHAMMAD SAW ✨</div>
+    <p style="margin-top:8px"></p>
+  </div>
+
+  <div class="card">
+    <h3>💰 Kolom Masuk Uang Per RT</h3>
+    <label>Pilih RT</label>
+    <select id="pilihRT">
+      <option value="03">RT 03</option>
+      <option value="04">RT 04</option>
+      <option value="05">RT 05</option>
+      <option value="06">RT 06</option>
+    </select>
+    <label>Tanggal Masuk</label>
+    <input id="tglMasuk" type="date">
+    <label>Jumlah Uang Masuk (Rp)</label>
+    <input id="nomMasuk" type="number" placeholder="Contoh: 200000">
+    <button onclick="tambahMasuk()">✅ Simpan Masuk Uang</button>
+  </div>
+
+  <div class="card">
+    <h3>🏘️ Jumlah Tiap RT</h3>
+    <div class="grid4">
+      <div class="rt-box"><h4>RT 03</h4><b id="uangRT03">Rp 0</b><span id="countRT03">0x setoran</span></div>
+      <div class="rt-box"><h4>RT 04</h4><b id="uangRT04">Rp 0</b><span id="countRT04">0x setoran</span></div>
+      <div class="rt-box"><h4>RT 05</h4><b id="uangRT05">Rp 0</b><span id="countRT05">0x setoran</span></div>
+      <div class="rt-box"><h4>RT 06</h4><b id="uangRT06">Rp 0</b><span id="countRT06">0x setoran</span></div>
+    </div>
+    <div class="total-box">
+      TOTAL AKUMULASI SEMUA RT<br>
+      <b id="totalSemuaRT">Rp 0</b><br>
+      <span id="totalSetoran" style="font-size:12px">0x Setoran</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📜 Riwayat Uang Masuk</h3>
+    <p style="font-size:11px;color:#777;margin-bottom:8px">💡 Pencet 🗑️ kanggo ngahapus baris nu salah hungkul, teu kedah reset sadayana.</p>
+    <ul class="list" id="listMasuk"></ul>
+    <button class="gold" style="margin-top:10px" onclick="exportWA()">📤 Kirim Laporan ke WA</button>
+  </div>
+</div>
+
+<div id="keluar" class="page">
+  <div class="header"><h1>PENGELUARAN</h1><p>Panitia Isra Mi'raj</p></div>
+  <div class="card">
+    <h3>🧾 Input Pengeluaran</h3>
+    <label>Tanggal Pengeluaran</label>
+    <input id="tglKeluar" type="date">
+    <label>Keterangan Pengeluaran</label>
+    <input id="ketKeluar" placeholder="Contoh: Beli Spanduk / Konsumsi / Sound">
+    <label>Jumlah Pengeluaran (Rp)</label>
+    <input id="nomKeluar" type="number" placeholder="Contoh: 350000">
+    <button class="red" onclick="tambahKeluar()">➖ Simpan Pengeluaran</button>
+  </div>
+
+  <div class="card">
+    <h3>📊 Total Pengeluaran Keseluruhan</h3>
+    <div class="total-red">
+      TOTAL PENGELUARAN<br>
+      <b id="totalKeluar">Rp 0</b><br>
+      <span id="countKeluar" style="font-size:12px">0x Pengeluaran</span>
+    </div>
+    <div class="total-green">
+      SISA SALDO (Masuk - Keluar)<br>
+      <b id="sisaSaldo">Rp 0</b>
+    </div>
+    <h3 style="margin-top:16px">📜 Riwayat Pengeluaran</h3>
+    <ul class="list" id="listKeluar"></ul>
+    <button class="gold" style="margin-top:10px" onclick="exportWA()">📤 Kirim Laporan ke WA</button>
+    <button style="margin-top:10px;background:#333" onclick="resetSemua()">🔄 Reset Semua Data</button>
+  </div>
+</div>
+
+<div class="tab">
+  <button class="active" onclick="showPage('home',this)">💰 Masuk / RT</button>
+  <button onclick="showPage('keluar',this)">🧾 Pengeluaran</button>
+</div>
+
+<script>
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); window.scrollTo(0,0);
+}
+let today = new Date().toISOString().split('T')[0];
+document.getElementById('tglMasuk').value = today;
+document.getElementById('tglKeluar').value = today;
+
+let masuk = JSON.parse(localStorage.getItem('masukRT')||'[]');
+let keluar = JSON.parse(localStorage.getItem('keluarRT')||'[]');
+
+function formatRp(n){ return 'Rp '+Number(n||0).toLocaleString('id-ID'); }
+function formatTgl(t){
+  if(!t) return '-';
+  let d=new Date(t); return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+}
+
+function tambahMasuk(){
+  let rt=document.getElementById('pilihRT').value;
+  let tgl=document.getElementById('tglMasuk').value;
+  let nom=parseInt(document.getElementById('nomMasuk').value||0);
+  if(!nom) return alert('Isi jumlah uang dulu Kang!');
+  masuk.unshift({rt,tgl,nom});
+  localStorage.setItem('masukRT',JSON.stringify(masuk));
+  document.getElementById('nomMasuk').value='';
+  renderAll(); alert('Berhasil! RT '+rt+' masuk '+formatRp(nom));
+}
+
+function tambahKeluar(){
+  let tgl=document.getElementById('tglKeluar').value;
+  let ket=document.getElementById('ketKeluar').value || 'Pengeluaran';
+  let nom=parseInt(document.getElementById('nomKeluar').value||0);
+  if(!nom) return alert('Isi jumlah pengeluaran dulu!');
+  keluar.unshift({tgl,ket,nom});
+  localStorage.setItem('keluarRT',JSON.stringify(keluar));
+  document.getElementById('nomKeluar').value=''; document.getElementById('ketKeluar').value='';
+  renderAll(); alert('Pengeluaran tersimpan!');
+}
+
+function hapusMasuk(i){
+  if(!confirm('Hapus data ieu? RT '+masuk[i].rt+' - '+formatRp(masuk[i].nom))) return;
+  masuk.splice(i,1);
+  localStorage.setItem('masukRT',JSON.stringify(masuk));
+  renderAll();
+}
+function hapusKeluar(i){
+  if(!confirm('Hapus pengeluaran ieu? '+keluar[i].ket+' - '+formatRp(keluar[i].nom))) return;
+  keluar.splice(i,1);
+  localStorage.setItem('keluarRT',JSON.stringify(keluar));
+  renderAll();
+}
+
+function renderAll(){
+  let perRT={'03':0,'04':0,'05':0,'06':0};
+  let cntRT={'03':0,'04':0,'05':0,'06':0};
+  let totalMasuk=0;
+  masuk.forEach(m=>{ perRT[m.rt]+=m.nom; cntRT[m.rt]++; totalMasuk+=m.nom; });
+  ['03','04','05','06'].forEach(rt=>{
+    document.getElementById('uangRT'+rt).innerText = formatRp(perRT[rt]);
+    document.getElementById('countRT'+rt).innerText = cntRT[rt]+'x setoran';
+  });
+  document.getElementById('totalSemuaRT').innerText = formatRp(totalMasuk);
+  document.getElementById('totalSetoran').innerText = masuk.length+'x Setoran';
+  document.getElementById('listMasuk').innerHTML = masuk.map((m,i)=>`<li><span><b>RT ${m.rt}</b><small>📅 ${formatTgl(m.tgl)}</small></span><span><b style="color:#0B6B3A">+${formatRp(m.nom)}</b><button class="hapus" onclick="hapusMasuk(${i})">🗑️</button></span></li>`).join('') || '<li>Belum ada uang masuk</li>';
+  let totalKeluar=0;
+  keluar.forEach(k=> totalKeluar+=k.nom);
+  document.getElementById('totalKeluar').innerText = formatRp(totalKeluar);
+  document.getElementById('countKeluar').innerText = keluar.length+'x Pengeluaran';
+  document.getElementById('sisaSaldo').innerText = formatRp(totalMasuk-totalKeluar);
+  document.getElementById('listKeluar').innerHTML = keluar.map((k,i)=>`<li><span><b>${k.ket}</b><small>📅 ${formatTgl(k.tgl)}</small></span><span><b style="color:#C62828">-${formatRp(k.nom)}</b><button class="hapus" onclick="hapusKeluar(${i})">🗑️</button></span></li>`).join('') || '<li>Belum ada pengeluaran</li>';
+}
+
+function exportWA(){
+  let totalMasuk = masuk.reduce((a,b)=>a+b.nom,0);
+  let totalKeluar = keluar.reduce((a,b)=>a+b.nom,0);
+  let now = new Date();
+  let tglLaporan = now.getDate()+'/'+(now.getMonth()+1)+'/'+now.getFullYear();
+  let teks = `*🕌 LAPORAN KAS ISRA MI'RAJ*\nMasjid Jami Hidayatu Shibyan\nKp. Tegal Limus, Desa Sukarama\nTanggal Laporan: ${tglLaporan}\n\n*UANG MASUK:*\n`;
+  if(masuk.length===0){
+    teks += `Belum ada uang masuk\n`;
+  } else {
+    masuk.forEach(m=>{
+      teks += `RT ${m.rt} - ${formatTgl(m.tgl)} - ${formatRp(m.nom)}\n`;
+    });
+  }
+  teks += `\n*REKAP PER RT:*\n`;
+  ['03','04','05','06'].forEach(rt=>{
+    let s = masuk.filter(m=>m.rt===rt).reduce((a,b)=>a+b.nom,0);
+    let c = masuk.filter(m=>m.rt===rt).length;
+    teks += `RT ${rt}: ${formatRp(s)} (${c}x setoran)\n`;
+  });
+  teks += `\n*PENGELUARAN:*\n`;
+  if(keluar.length===0){
+    teks += `Belum ada pengeluaran\n`;
+  } else {
+    keluar.forEach(k=>{
+      teks += `${k.ket} - ${formatTgl(k.tgl)} - ${formatRp(k.nom)}\n`;
+    });
+  }
+  teks += `\n--------------------------------\nTOTAL MASUK: ${formatRp(totalMasuk)}\nTOTAL KELUAR: ${formatRp(totalKeluar)}\n*SISA SALDO: ${formatRp(totalMasuk-totalKeluar)}*\n\nHatur Nuhun 🙏\nBendahara Panitia Isra Mi'raj`;
+  window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank');
+}
+
+function resetSemua(){
+  if(!confirm('Yakin hapus semua data kas?')) return;
+  masuk=[]; keluar=[]; localStorage.removeItem('masukRT'); localStorage.removeItem('keluarRT'); renderAll();
+}
+renderAll();
+</script>
+</body>
+</html>
